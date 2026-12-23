@@ -2,1258 +2,299 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a0a0a">
-<title>Kana — Photography / LOOK TWICE</title>
-<meta name="description" content="Kana photography portfolio. 見慣れたものが、少しだけ違って見える瞬間を集めています。">
-<meta property="og:title" content="Kana — Photography / LOOK TWICE">
-<meta property="og:description" content="見慣れたものが、少しだけ違って見える瞬間を拾う。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>Kana — Photography</title>
+<meta name="description" content="Kana photography portfolio">
 <meta property="og:type" content="website">
+<meta property="og:title" content="Kana — Photography">
 <meta property="og:image" content="images/IMG_4253.webp">
 <style>
-:root{
-  --bg:#0a0a0a;
-  --paper:#efeee8;
-  --ink:#f4f3ee;
-  --muted:#96958e;
-  --line:rgba(255,255,255,.16);
-  --accent:#dfff00;
-  --pad:clamp(18px,4vw,64px);
-  --ease:cubic-bezier(.22,.8,.2,1);
-}
+:root{color-scheme:dark;--gap:clamp(12px,2vw,28px);--edge:clamp(14px,2.5vw,40px);--bg:#080808}
 *{box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--ink);
-  font-family:Arial,"Helvetica Neue","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;
-}
-body.no-scroll{overflow:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit}
-button,a{touch-action:manipulation}
-img,svg{display:block;max-width:100%}
-::selection{background:var(--accent);color:#0a0a0a}
-:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
-
-.site-header{
-  position:fixed;z-index:80;inset:0 0 auto;
-  height:64px;padding:0 var(--pad);
-  display:flex;align-items:center;justify-content:space-between;
-  mix-blend-mode:difference;color:white;
-}
-.brand{
-  display:flex;align-items:center;gap:10px;
-  font-size:10px;line-height:1;letter-spacing:.14em;text-transform:uppercase;font-weight:700
-}
-.brand-dot{width:7px;height:7px;border-radius:50%;background:currentColor}
-.nav{display:flex;gap:22px;align-items:center}
-.nav a{
-  position:relative;font-size:9px;line-height:1;letter-spacing:.15em;text-transform:uppercase
-}
-.nav a:after{
-  content:"";position:absolute;left:0;right:100%;bottom:-5px;height:1px;background:currentColor;
-  transition:right .35s var(--ease)
-}
-.nav a:hover:after{right:0}
-.menu-btn{display:none;border:0;background:transparent;padding:7px 0;font-size:9px;letter-spacing:.14em;text-transform:uppercase}
-
-.hero{
-  position:relative;min-height:100svh;overflow:hidden;
-  display:grid;align-items:end;border-bottom:1px solid var(--line)
-}
-.hero-visual{position:absolute;inset:0;overflow:hidden;background:#111}
-.hero-visual>img,.hero-reveal img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 47%
-}
-.hero-visual>img{filter:grayscale(1) brightness(.54) contrast(1.08);transform:scale(1.015)}
-.hero-reveal{
-  --x:68%;--y:42%;
-  position:absolute;inset:0;
-  clip-path:circle(clamp(88px,12vw,180px) at var(--x) var(--y));
-  transition:clip-path .35s var(--ease)
-}
-.hero-visual:hover .hero-reveal{clip-path:circle(clamp(120px,17vw,250px) at var(--x) var(--y))}
-.hero-shade{
-  position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.08) 45%,rgba(0,0,0,.72) 100%)
-}
-.hero-inner{
-  position:relative;z-index:2;padding:110px var(--pad) 34px;
-  display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end
-}
-.hero-title{
-  margin:0;max-width:1000px;font-weight:700;text-transform:uppercase;
-  font-size:clamp(70px,13.5vw,214px);line-height:.72;letter-spacing:-.075em
-}
-.hero-title span{display:block}
-.hero-title .second{margin-left:14.5vw}
-.hero-side{
-  width:min(280px,28vw);padding-bottom:12px;
-  font-size:11px;line-height:1.8;color:#ededE8
-}
-.hero-side .eyebrow{display:block;margin-bottom:14px;color:var(--accent);font-size:9px;letter-spacing:.16em;text-transform:uppercase}
-.hero-bottom{
-  position:relative;z-index:2;padding:0 var(--pad) 22px;
-  display:flex;justify-content:space-between;gap:24px;
-  font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#d6d5cf
-}
-.hero-note{max-width:360px}
-.hero-scroll{white-space:nowrap}
-.hero-scroll:before{content:"";display:inline-block;width:38px;height:1px;background:currentColor;vertical-align:middle;margin-right:10px}
-
-.ticker{
-  overflow:hidden;border-bottom:1px solid var(--line);background:var(--accent);color:#0a0a0a
-}
-.ticker-track{
-  width:max-content;display:flex;gap:28px;align-items:center;padding:10px 0;
-  animation:ticker 24s linear infinite;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase
-}
-.ticker-track span:after{content:"✦";margin-left:28px}
-@keyframes ticker{to{transform:translateX(-50%)}}
-
-.statement{
-  padding:clamp(110px,14vw,220px) var(--pad);
-  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;
-  border-bottom:1px solid var(--line)
-}
-.statement-kicker{grid-column:1/4;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
-.statement-copy{grid-column:4/13;margin:0}
-.statement-copy .en{
-  display:block;font-family:Georgia,"Times New Roman",serif;font-style:italic;
-  font-size:clamp(42px,6.7vw,108px);line-height:.98;letter-spacing:-.045em
-}
-.statement-copy .jp{
-  display:block;margin:38px 0 0 auto;max-width:560px;
-  font-size:clamp(13px,1.2vw,16px);line-height:2.05;color:#c8c7c1
-}
-
-.works{padding:clamp(80px,8vw,120px) 0 0}
-.works-head{
-  padding:0 var(--pad) clamp(54px,6vw,90px);
-  display:flex;justify-content:space-between;gap:30px;align-items:end
-}
-.works-head h2{
-  margin:8px 0 0;font-size:clamp(44px,7vw,110px);line-height:.86;letter-spacing:-.06em;text-transform:uppercase
-}
-.kicker{margin:0;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.works-note{max-width:360px;margin:0;font-size:11px;line-height:1.8;color:var(--muted)}
-
-.collection-card{
-  --mx:50%;--my:50%;
-  position:relative;display:block;width:100%;min-height:min(82svh,820px);
-  padding:0;border:0;border-top:1px solid var(--line);background:#111;
-  overflow:hidden;cursor:pointer;text-align:left
-}
-.collection-card:last-child{border-bottom:1px solid var(--line)}
-.collection-image{position:absolute;inset:0;overflow:hidden;background:#111}
-.collection-image img{
-  width:100%;height:100%;object-fit:cover;
-  filter:saturate(.86) brightness(.72);
-  transform:scale(1.025);transition:transform 1.1s var(--ease),filter .8s var(--ease)
-}
-.collection-card:after{
-  content:"VIEW";position:absolute;z-index:3;left:var(--mx);top:var(--my);
-  width:74px;height:74px;border-radius:50%;display:grid;place-items:center;
-  transform:translate(-50%,-50%) scale(.7);opacity:0;
-  background:var(--accent);color:#0a0a0a;font-size:9px;font-weight:700;letter-spacing:.14em;
-  transition:opacity .25s ease,transform .35s var(--ease);pointer-events:none
-}
-.collection-card:hover:after{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.collection-card:hover img{transform:scale(1.055);filter:saturate(1) brightness(.82)}
-.collection-overlay{
-  position:absolute;inset:0;background:
-    linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.12) 52%,rgba(0,0,0,.76) 100%)
-}
-.collection-meta{
-  position:absolute;z-index:2;inset:auto var(--pad) 30px;
-  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end
-}
-.collection-index{font-size:10px;letter-spacing:.14em;color:#d8d7d2}
-.collection-title{
-  margin:8px 0 0;font-size:clamp(58px,10vw,168px);line-height:.74;letter-spacing:-.07em;text-transform:uppercase;font-weight:700
-}
-.collection-side{text-align:right;padding-bottom:8px}
-.collection-jp{display:block;font-size:13px;margin-bottom:8px}
-.collection-count{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#c6c5bf}
-
-.about{
-  padding:clamp(120px,14vw,220px) var(--pad);
-  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;
-  border-bottom:1px solid var(--line)
-}
-.about-photo{grid-column:1/5;margin:0;align-self:start;position:relative;padding:0 12% 14% 0}
-.about-main{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.12)}
-.about-echo{position:absolute;object-fit:cover;border:6px solid var(--bg);box-shadow:0 18px 50px rgba(0,0,0,.26)}
-.about-echo.echo-a{width:36%;aspect-ratio:4/3;right:0;bottom:0}
-.about-echo.echo-b{width:27%;aspect-ratio:3/4;left:-7%;top:11%}
-.about-copy{grid-column:6/13;padding-top:3vw}
-.about-copy h2{
-  margin:10px 0 38px;font-size:clamp(54px,8vw,126px);line-height:.78;letter-spacing:-.065em;text-transform:uppercase
-}
-.about-lead{
-  max-width:720px;margin:0 0 34px;font-family:Georgia,"Times New Roman",serif;font-style:italic;
-  font-size:clamp(25px,3vw,46px);line-height:1.25;letter-spacing:-.025em
-}
-.about-body{max-width:560px;margin:0;font-size:13px;line-height:2;color:#bdbcb6}
-.about-meta{
-  margin-top:42px;padding-top:16px;border-top:1px solid var(--line);
-  display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:560px;
-  font-size:9px;line-height:1.7;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)
-}
-
-.contact{
-  min-height:72svh;padding:clamp(100px,12vw,180px) var(--pad) 34px;
-  display:flex;flex-direction:column;justify-content:space-between
-}
-.contact h2{
-  margin:12px 0 0;font-size:clamp(62px,12vw,190px);line-height:.76;letter-spacing:-.075em;text-transform:uppercase
-}
-.contact-link{
-  align-self:flex-start;display:inline-flex;align-items:center;gap:12px;margin-top:80px;
-  font-size:clamp(18px,2vw,28px);padding-bottom:8px;border-bottom:1px solid currentColor
-}
-.contact-link span{transition:transform .3s var(--ease)}
-.contact-link:hover span{transform:translate(5px,-5px)}
-.footer{
-  padding:18px var(--pad) 28px;border-top:1px solid var(--line);
-  display:flex;justify-content:space-between;gap:20px;
-  font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#777
-}
-
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.is-in{opacity:1;transform:none}
-
-/* source only */
-.archive-source{display:none}
-
-/* project overlay */
-.project-view{
-  position:fixed;z-index:100;inset:0;background:#0b0b0b;overflow:auto;
-  display:block;visibility:hidden;opacity:0;pointer-events:none;
-  transition:opacity .45s var(--ease),visibility 0s linear .45s
-}
-.project-view.open{
-  visibility:visible;opacity:1;pointer-events:auto;transition:opacity .45s var(--ease)
-}
-.project-bar{
-  height:64px;position:sticky;top:0;z-index:8;
-  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
-  padding:0 var(--pad);background:rgba(10,10,10,.78);backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--line)
-}
-.plain{
-  border:0;background:transparent;padding:8px 0;cursor:pointer;text-align:left;
-  font-size:9px;letter-spacing:.14em;text-transform:uppercase
-}
-.project-close{justify-self:start}
-#projectHeading{font-size:9px;letter-spacing:.14em;text-transform:uppercase}
-.project-progress{justify-self:end;font-size:9px;letter-spacing:.12em;color:var(--muted)}
-.project-hero{
-  min-height:54svh;padding:clamp(70px,8vw,120px) var(--pad) 48px;
-  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:end;
-  border-bottom:1px solid var(--line)
-}
-.project-hero h2{
-  grid-column:1/10;margin:0;font-size:clamp(78px,13vw,210px);line-height:.72;letter-spacing:-.075em;text-transform:uppercase
-}
-.project-info{grid-column:10/13;padding-bottom:4px}
-.project-info .jp{font-size:15px;color:#f1f0ea;margin:0 0 16px}
-.project-info p{font-size:11px;line-height:1.9;color:var(--muted);margin:0 0 10px}
-.project-gallery{
-  padding:clamp(42px,5vw,80px) var(--pad) clamp(90px,10vw,160px);
-  columns:3;column-gap:clamp(14px,1.8vw,28px)
-}
-.project-gallery.loading{columns:auto;min-height:48vh;display:grid;place-items:center}
-.gallery-loader{
-  display:flex;align-items:center;gap:12px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)
-}
-.gallery-loader:before{
-  content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1s ease-in-out infinite alternate
-}
-@keyframes pulse{to{transform:scale(1.8);opacity:.35}}
-.project-photo{
-  display:block;break-inside:avoid;margin:0 0 clamp(14px,1.8vw,28px)!important;
-  background:#111;overflow:hidden;cursor:zoom-in
-}
-.project-photo .archive-photo{width:100%}
-.project-photo svg{width:100%;height:auto}
-.project-photo figcaption{display:none}
-.project-photo{transition:opacity .25s ease}
-.project-photo:hover{opacity:.86}
-.project-bottom{
-  padding:0 var(--pad) 72px;display:flex;justify-content:space-between;gap:20px
-}
-
-.lightbox{
-  position:fixed;z-index:130;inset:0;background:rgba(0,0,0,.97);
-  display:grid;grid-template-columns:72px minmax(0,1fr) 72px;align-items:center;
-  visibility:hidden;opacity:0;pointer-events:none;transition:opacity .25s ease,visibility 0s linear .25s
-}
-.lightbox.open{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .25s ease}
-.lightbox-close{
-  position:absolute;top:18px;right:var(--pad);z-index:2;border:0;background:transparent;
-  font-size:9px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:8px
-}
-.lb-nav{height:100%;border:0;background:transparent;cursor:pointer;font-size:34px;color:#aaa}
-.lb-nav:hover{color:#fff}
-.lightbox-frame{
-  max-width:min(76vw,1100px);max-height:84vh;margin:auto;display:grid;place-items:center
-}
-.lightbox-frame .archive-photo{max-height:84vh}
-.lightbox-frame svg{max-width:76vw;max-height:84vh;width:auto;height:auto}
-.lightbox-count{
-  position:absolute;left:var(--pad);bottom:18px;font-size:9px;letter-spacing:.14em;color:#777
-}
-
-.mobile-menu{
-  position:fixed;z-index:79;inset:0;background:#0a0a0a;
-  visibility:hidden;opacity:0;pointer-events:none;transition:opacity .3s ease,visibility 0s linear .3s;
-  padding:100px 18px 30px;display:flex;flex-direction:column;justify-content:space-between
-}
-.mobile-menu.open{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .3s ease}
-.mobile-menu nav{display:flex;flex-direction:column}
-.mobile-menu a{
-  padding:17px 0;border-bottom:1px solid var(--line);
-  font-size:clamp(36px,12vw,62px);line-height:1;letter-spacing:-.045em;text-transform:uppercase
-}
-.mobile-menu small{font-size:9px;line-height:1.8;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-
-@media(max-width:900px){
-  .statement-kicker{grid-column:1/3}.statement-copy{grid-column:3/13}
-  .about-photo{grid-column:1/6}.about-copy{grid-column:6/13}
-  .project-gallery{columns:2}
-  .project-hero h2{grid-column:1/9}.project-info{grid-column:9/13}
-}
-@media(max-width:680px){
-  :root{--pad:16px}
-  .site-header{height:56px}
-  .nav{display:none}.menu-btn{display:block}
-  .hero-inner{padding:86px 16px 26px;grid-template-columns:1fr;align-content:end}
-  .hero-title{font-size:clamp(68px,22vw,116px);line-height:.75}
-  .hero-title .second{margin-left:0}
-  .hero-side{width:min(86vw,420px);font-size:10px}
-  .hero-bottom{padding:0 16px 16px}
-  .hero-note{display:none}
-  .hero-reveal{clip-path:circle(28vw at 72% 38%)}
-  .statement{display:block;padding:100px 16px}
-  .statement-copy{margin-top:32px}
-  .statement-copy .en{font-size:clamp(42px,13.5vw,70px)}
-  .statement-copy .jp{margin-top:28px}
-  .works-head{padding:0 16px 48px;display:block}
-  .works-note{margin-top:22px}
-  .collection-card{min-height:68svh}
-  .collection-meta{inset:auto 16px 18px;grid-template-columns:1fr}
-  .collection-title{font-size:clamp(56px,18vw,95px)}
-  .collection-side{text-align:left;padding:0;display:flex;gap:12px;align-items:center}
-  .collection-card:after{display:none}
-  .about{display:block;padding:100px 16px}
-  .about-photo{width:72vw;max-width:330px;margin:0 0 72px auto;padding:0 10% 12% 0}
-  .about-echo{border-width:4px}
-  .about-echo.echo-b{left:-9%;top:9%}
-  .about-copy h2{font-size:clamp(58px,18vw,92px)}
-  .about-lead{font-size:clamp(27px,8vw,40px)}
-  .contact{min-height:64svh;padding:100px 16px 28px}
-  .footer{padding:16px;flex-direction:column}
-  .project-bar{height:56px;padding:0 16px}
-  .project-hero{display:block;min-height:auto;padding:76px 16px 46px}
-  .project-hero h2{font-size:clamp(70px,22vw,116px)}
-  .project-info{margin-top:36px;max-width:420px}
-  .project-gallery{columns:1;padding:20px 8px 80px;column-gap:0}
-  .project-photo{margin-bottom:8px!important}
-  .project-bottom{padding:0 16px 60px}
-  .lightbox{grid-template-columns:42px minmax(0,1fr) 42px}
-  .lightbox-frame{max-width:calc(100vw - 84px)}
-  .lightbox-frame svg{max-width:calc(100vw - 84px)}
-}
-@media(pointer:coarse){
-  .hero-reveal{clip-path:circle(30vw at 72% 40%)}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*:before,*:after{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
-}
+html{background:var(--bg);min-height:100%}
+body{margin:0;background:var(--bg);min-height:100vh}
+.gallery{width:100%;max-width:1600px;margin:0 auto;padding:var(--edge);column-count:4;column-gap:var(--gap)}
+.gallery.ready{display:flex;gap:var(--gap);align-items:flex-start}
+.column{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--gap)}
+.photo{display:block;width:100%;margin:0 0 var(--gap);padding:0;border:0;border-radius:0;background:transparent;cursor:zoom-in;break-inside:avoid;overflow:hidden;appearance:none}
+.ready .photo{margin:0}
+.photo svg{width:100%;height:auto;display:block;overflow:hidden}
+.photo:focus-visible,.viewer button:focus-visible{outline:2px solid white;outline-offset:5px}
+.viewer{position:fixed;inset:0;z-index:5;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.96);padding:48px 54px}
+.viewer.open{display:flex}
+.frame{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;cursor:zoom-out}
+.frame svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%;overflow:hidden}
+.viewer button{position:absolute;border:0;background:rgba(20,20,20,.8);color:white;width:44px;height:44px;border-radius:50%;cursor:pointer;display:grid;place-items:center;padding:0}
+.close{top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right))}
+.close:before,.close:after{content:"";position:absolute;width:20px;height:1.5px;background:currentColor;transform:rotate(45deg)}
+.close:after{transform:rotate(-45deg)}
+.prev{left:7px;top:50%;transform:translateY(-50%)}
+.next{right:7px;top:50%;transform:translateY(-50%)}
+.prev:before,.next:before{content:"";width:12px;height:12px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(135deg)}
+.next:before{transform:rotate(-45deg)}
+body.locked{overflow:hidden}
+@media(max-width:1050px){.gallery{column-count:3}}
+@media(max-width:650px){:root{--gap:12px;--edge:14px}.gallery{column-count:2}.viewer{padding:45px 16px}.viewer .prev,.viewer .next{width:34px;height:34px}}
 </style>
 </head>
 <body>
-<header class="site-header">
-  <a class="brand" href="#top" aria-label="Kana photography home"><span class="brand-dot"></span><span>Kana / Photography</span></a>
-  <nav class="nav" aria-label="Primary">
-    <a href="#works">Works</a>
-    <a href="#about">About</a>
-    <a href="https://www.instagram.com/tama_9947/" target="_blank" rel="noreferrer">Instagram ↗</a>
-  </nav>
-  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
-</header>
-
-<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-  <nav>
-    <a href="#works">Works</a>
-    <a href="#about">About</a>
-    <a href="https://www.instagram.com/tama_9947/" target="_blank" rel="noreferrer">Instagram ↗</a>
-  </nav>
-  <small>Kana — photography portfolio<br>Japan / 2026</small>
-</div>
-
-<main id="top">
-  <section class="hero" aria-labelledby="heroTitle">
-    <div class="hero-visual" id="heroVisual">
-      <img src="images/IMG_4253.webp" alt="" fetchpriority="high">
-      <div class="hero-reveal" id="heroReveal" aria-hidden="true"><img src="images/IMG_4253.webp" alt=""></div>
-      <div class="hero-shade"></div>
-    </div>
-    <div class="hero-inner">
-      <h1 class="hero-title" id="heroTitle"><span>Look</span><span class="second">Twice</span></h1>
-      <p class="hero-side"><span class="eyebrow">Kana — Photographer</span>Things become interesting when the way you look changes.</p>
-    </div>
-    <div class="hero-bottom">
-      <span class="hero-note">見慣れたものが、少しだけ違って見える瞬間を拾う。</span>
-      <span class="hero-scroll">Move / Scroll to look again</span>
-    </div>
-  </section>
-
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>Light & Reflection</span><span>Night Color</span><span>Small Lives</span><span>Shape of Places</span>
-      <span>Light & Reflection</span><span>Night Color</span><span>Small Lives</span><span>Shape of Places</span>
-    </div>
-  </div>
-
-  <section class="statement">
-    <p class="statement-kicker reveal">01 / Point of view</p>
-    <p class="statement-copy reveal">
-      <span class="en">Things become interesting<br>when the way you look changes.</span>
-      <span class="jp">見慣れたものが、少しだけ違って見える瞬間を拾う。光、水、反射、窓、小さな生きもの。その場にある「もうひとつの見え方」を写真に残しています。</span>
-    </p>
-  </section>
-
-  <section class="works" id="works">
-    <div class="works-head reveal">
-      <div><p class="kicker">02 / Selected collections</p><h2>Photographs</h2></div>
-      <p class="works-note">69 photographs / 4 collections. ひとつのテーマごとに、見え方の癖をまとめています。開くと全作品を見られます。</p>
-    </div>
-
-    <button class="collection-card" data-project="light" type="button" aria-label="LIGHT 光と反射を開く">
-      <span class="collection-image"><img src="images/IMG_4253.webp" alt="" loading="lazy"></span><span class="collection-overlay"></span>
-      <span class="collection-meta">
-        <span><span class="collection-index">01 / 04</span><span class="collection-title">Light</span></span>
-        <span class="collection-side"><span class="collection-jp">光と反射</span><span class="collection-count">25 photographs</span></span>
-      </span>
-    </button>
-
-    <button class="collection-card" data-project="night" type="button" aria-label="NIGHT 夜の色を開く">
-      <span class="collection-image"><img src="images/IMG_0987.webp" alt="" loading="lazy"></span><span class="collection-overlay"></span>
-      <span class="collection-meta">
-        <span><span class="collection-index">02 / 04</span><span class="collection-title">Night</span></span>
-        <span class="collection-side"><span class="collection-jp">夜の色</span><span class="collection-count">18 photographs</span></span>
-      </span>
-    </button>
-
-    <button class="collection-card" data-project="lives" type="button" aria-label="SMALL LIVES ちいさな住人を開く">
-      <span class="collection-image"><img src="images/IMG_6367.webp" alt="" loading="lazy"></span><span class="collection-overlay"></span>
-      <span class="collection-meta">
-        <span><span class="collection-index">03 / 04</span><span class="collection-title">Small<br>Lives</span></span>
-        <span class="collection-side"><span class="collection-jp">ちいさな住人</span><span class="collection-count">9 photographs</span></span>
-      </span>
-    </button>
-
-    <button class="collection-card" data-project="places" type="button" aria-label="PLACES 場所のかたちを開く">
-      <span class="collection-image"><img src="images/IMG_7526.webp" alt="" loading="lazy"></span><span class="collection-overlay"></span>
-      <span class="collection-meta">
-        <span><span class="collection-index">04 / 04</span><span class="collection-title">Places</span></span>
-        <span class="collection-side"><span class="collection-jp">場所のかたち</span><span class="collection-count">17 photographs</span></span>
-      </span>
-    </button>
-  </section>
-
-  <section class="about" id="about">
-    <figure class="about-photo reveal">
-      <img class="about-main" src="images/kana-profile.webp" alt="Kana" loading="lazy">
-      <img class="about-echo echo-a" src="images/IMG_0987.webp" alt="" loading="lazy" aria-hidden="true">
-      <img class="about-echo echo-b" src="images/IMG_6367.webp" alt="" loading="lazy" aria-hidden="true">
-    </figure>
-    <div class="about-copy reveal">
-      <p class="kicker">03 / About</p>
-      <h2>Kana</h2>
-      <p class="about-lead">I photograph the moment the familiar becomes unfamiliar.</p>
-      <p class="about-body">写真歴10年。気になったものを撮っています。同じ場所でも、光や距離、タイミングが少し変わるだけで、まったく別のものに見える瞬間があります。水に映った景色、窓の向こう、暗い場所に残る色、小さな生きもの。そういう「もう一度見たくなるもの」を集めています。</p>
-      <div class="about-meta"><span>Photography<br>Japan</span><span>Instagram<br>@tama_9947</span></div>
-    </div>
-  </section>
-
-  <section class="contact">
-    <div class="reveal"><p class="kicker">04 / Contact</p><h2>See<br>more</h2></div>
-    <a class="contact-link reveal" href="https://www.instagram.com/tama_9947/" target="_blank" rel="noreferrer">@tama_9947 <span>↗</span></a>
-  </section>
+<main class="gallery" id="gallery" aria-label="写真ギャラリー">
+    <button class="photo" type="button" aria-label="写真 1 を拡大" data-photo="0"><svg viewBox="0 0 320 467" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 1">
+          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 2 を拡大" data-photo="1"><svg viewBox="0 467 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 2">
+          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 3 を拡大" data-photo="2"><svg viewBox="0 947 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 3">
+          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 4 を拡大" data-photo="3"><svg viewBox="0 1427 320 212" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 4">
+          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 5 を拡大" data-photo="4"><svg viewBox="0 1639 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 5">
+          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 6 を拡大" data-photo="5"><svg viewBox="0 2119 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 6">
+          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 7 を拡大" data-photo="6"><svg viewBox="0 2599 320 503" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 7">
+          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 8 を拡大" data-photo="7"><svg viewBox="0 3102 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 8">
+          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 9 を拡大" data-photo="8"><svg viewBox="0 3582 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 9">
+          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 10 を拡大" data-photo="9"><svg viewBox="0 4062 320 427" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 10">
+          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 11 を拡大" data-photo="10"><svg viewBox="0 4489 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 11">
+          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 12 を拡大" data-photo="11"><svg viewBox="0 4969 320 213" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 12">
+          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 13 を拡大" data-photo="12"><svg viewBox="0 0 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 13">
+          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 14 を拡大" data-photo="13"><svg viewBox="0 480 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 14">
+          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 15 を拡大" data-photo="14"><svg viewBox="0 960 320 427" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 15">
+          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 16 を拡大" data-photo="15"><svg viewBox="0 1387 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 16">
+          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 17 を拡大" data-photo="16"><svg viewBox="0 1867 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 17">
+          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 18 を拡大" data-photo="17"><svg viewBox="0 2347 320 236" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 18">
+          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 19 を拡大" data-photo="18"><svg viewBox="0 2583 320 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 19">
+          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 20 を拡大" data-photo="19"><svg viewBox="0 3083 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 20">
+          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 21 を拡大" data-photo="20"><svg viewBox="0 3563 320 427" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 21">
+          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 22 を拡大" data-photo="21"><svg viewBox="0 3990 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 22">
+          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 23 を拡大" data-photo="22"><svg viewBox="0 4470 320 481" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 23">
+          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 24 を拡大" data-photo="23"><svg viewBox="0 4951 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 24">
+          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 25 を拡大" data-photo="24"><svg viewBox="0 0 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 25">
+          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 26 を拡大" data-photo="25"><svg viewBox="0 480 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 26">
+          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 27 を拡大" data-photo="26"><svg viewBox="0 960 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 27">
+          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 28 を拡大" data-photo="27"><svg viewBox="0 1440 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 28">
+          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 29 を拡大" data-photo="28"><svg viewBox="0 1920 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 29">
+          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 30 を拡大" data-photo="29"><svg viewBox="0 2400 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 30">
+          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 31 を拡大" data-photo="30"><svg viewBox="0 2880 320 427" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 31">
+          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 32 を拡大" data-photo="31"><svg viewBox="0 3307 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 32">
+          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 33 を拡大" data-photo="32"><svg viewBox="0 3787 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 33">
+          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 34 を拡大" data-photo="33"><svg viewBox="0 4267 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 34">
+          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 35 を拡大" data-photo="34"><svg viewBox="0 4747 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 35">
+          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 36 を拡大" data-photo="35"><svg viewBox="0 5227 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 36">
+          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 37 を拡大" data-photo="36"><svg viewBox="0 0 320 213" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 37">
+          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 38 を拡大" data-photo="37"><svg viewBox="0 213 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 38">
+          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 39 を拡大" data-photo="38"><svg viewBox="0 693 320 490" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 39">
+          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 40 を拡大" data-photo="39"><svg viewBox="0 1183 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 40">
+          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 41 を拡大" data-photo="40"><svg viewBox="0 1663 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 41">
+          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 42 を拡大" data-photo="41"><svg viewBox="0 2143 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 42">
+          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 43 を拡大" data-photo="42"><svg viewBox="0 2623 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 43">
+          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 44 を拡大" data-photo="43"><svg viewBox="0 3103 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 44">
+          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 45 を拡大" data-photo="44"><svg viewBox="0 3583 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 45">
+          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 46 を拡大" data-photo="45"><svg viewBox="0 4063 320 488" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 46">
+          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 47 を拡大" data-photo="46"><svg viewBox="0 4551 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 47">
+          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 48 を拡大" data-photo="47"><svg viewBox="0 5031 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 48">
+          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 49 を拡大" data-photo="48"><svg viewBox="0 0 320 213" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 49">
+          <image href="images/archive-sprite-05.webp" width="320" height="6984" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 50 を拡大" data-photo="49"><svg viewBox="0 213 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 50">
+          <image href="images/archive-sprite-05.webp" width="320" height="6984" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 51 を拡大" data-photo="50"><svg viewBox="0 693 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 51">
+          <image href="images/archive-sprite-05.webp" width="320" height="6984" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 52 を拡大" data-photo="51"><svg viewBox="0 6024 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 52">
+          <image href="images/archive-sprite-05.webp" width="320" height="6984" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 53 を拡大" data-photo="52"><svg viewBox="0 6504 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 53">
+          <image href="images/archive-sprite-05.webp" width="320" height="6984" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 54 を拡大" data-photo="53"><svg viewBox="0 0 320 213" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 54">
+          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 55 を拡大" data-photo="54"><svg viewBox="0 213 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 55">
+          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 56 を拡大" data-photo="55"><svg viewBox="0 693 320 427" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 56">
+          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 57 を拡大" data-photo="56"><svg viewBox="0 1120 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 57">
+          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 58 を拡大" data-photo="57"><svg viewBox="0 1600 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 58">
+          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 59 を拡大" data-photo="58"><svg viewBox="0 2080 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 59">
+          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 60 を拡大" data-photo="59"><svg viewBox="0 2560 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 60">
+          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 61 を拡大" data-photo="60"><svg viewBox="0 3040 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 61">
+          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 62 を拡大" data-photo="61"><svg viewBox="0 3520 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 62">
+          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 63 を拡大" data-photo="62"><svg viewBox="0 4000 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 63">
+          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 64 を拡大" data-photo="63"><svg viewBox="0 4480 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 64">
+          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 65 を拡大" data-photo="64"><svg viewBox="0 4960 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 65">
+          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 66 を拡大" data-photo="65"><svg viewBox="0 0 320 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 66">
+          <image href="images/archive-sprite-07.webp" width="320" height="1693" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 67 を拡大" data-photo="66"><svg viewBox="0 520 320 213" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 67">
+          <image href="images/archive-sprite-07.webp" width="320" height="1693" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 68 を拡大" data-photo="67"><svg viewBox="0 733 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 68">
+          <image href="images/archive-sprite-07.webp" width="320" height="1693" />
+        </svg></button>
+    <button class="photo" type="button" aria-label="写真 69 を拡大" data-photo="68"><svg viewBox="0 1213 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="写真 69">
+          <image href="images/archive-sprite-07.webp" width="320" height="1693" />
+        </svg></button>
 </main>
-
-<footer class="footer"><span>© Kana / tama_9947</span><span>LOOK TWICE — 2026</span></footer>
-
-<div class="archive-source"><figure class="archive-card" data-index="01" data-category="light" data-filename="IMG_0502.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/467">
-        <svg viewBox="0 0 320 467" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 1">
-          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
-        </svg>
-      </div>
-      <figcaption>01</figcaption>
-    </figure>
-<figure class="archive-card" data-index="02" data-category="night" data-filename="IMG_0723.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 467 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 2">
-          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
-        </svg>
-      </div>
-      <figcaption>02</figcaption>
-    </figure>
-<figure class="archive-card" data-index="03" data-category="night" data-filename="IMG_0763.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 947 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 3">
-          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
-        </svg>
-      </div>
-      <figcaption>03</figcaption>
-    </figure>
-<figure class="archive-card" data-index="04" data-category="night" data-filename="IMG_0987.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/212">
-        <svg viewBox="0 1427 320 212" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 4">
-          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
-        </svg>
-      </div>
-      <figcaption>04</figcaption>
-    </figure>
-<figure class="archive-card" data-index="05" data-category="places" data-filename="IMG_2130(1).jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 1639 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 5">
-          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
-        </svg>
-      </div>
-      <figcaption>05</figcaption>
-    </figure>
-<figure class="archive-card" data-index="06" data-category="lives" data-filename="IMG_2170.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 2119 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 6">
-          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
-        </svg>
-      </div>
-      <figcaption>06</figcaption>
-    </figure>
-<figure class="archive-card" data-index="07" data-category="places" data-filename="IMG_2453(1).jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/503">
-        <svg viewBox="0 2599 320 503" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 7">
-          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
-        </svg>
-      </div>
-      <figcaption>07</figcaption>
-    </figure>
-<figure class="archive-card" data-index="08" data-category="light" data-filename="IMG_2578(1).jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 3102 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 8">
-          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
-        </svg>
-      </div>
-      <figcaption>08</figcaption>
-    </figure>
-<figure class="archive-card" data-index="09" data-category="places" data-filename="IMG_2622.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 3582 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 9">
-          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
-        </svg>
-      </div>
-      <figcaption>09</figcaption>
-    </figure>
-<figure class="archive-card" data-index="10" data-category="light" data-filename="IMG_2700.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/427">
-        <svg viewBox="0 4062 320 427" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 10">
-          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
-        </svg>
-      </div>
-      <figcaption>10</figcaption>
-    </figure>
-<figure class="archive-card" data-index="11" data-category="light" data-filename="IMG_2730.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 4489 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 11">
-          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
-        </svg>
-      </div>
-      <figcaption>11</figcaption>
-    </figure>
-<figure class="archive-card" data-index="12" data-category="light" data-filename="IMG_2758(1).jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/213">
-        <svg viewBox="0 4969 320 213" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 12">
-          <image href="images/archive-sprite-01.webp" width="320" height="5182" />
-        </svg>
-      </div>
-      <figcaption>12</figcaption>
-    </figure>
-<figure class="archive-card" data-index="13" data-category="places" data-filename="IMG_2781.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 0 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 13">
-          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
-        </svg>
-      </div>
-      <figcaption>13</figcaption>
-    </figure>
-<figure class="archive-card" data-index="14" data-category="places" data-filename="IMG_2785(1).jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 480 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 14">
-          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
-        </svg>
-      </div>
-      <figcaption>14</figcaption>
-    </figure>
-<figure class="archive-card" data-index="15" data-category="night" data-filename="IMG_3079.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/427">
-        <svg viewBox="0 960 320 427" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 15">
-          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
-        </svg>
-      </div>
-      <figcaption>15</figcaption>
-    </figure>
-<figure class="archive-card" data-index="16" data-category="places" data-filename="IMG_3609.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 1387 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 16">
-          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
-        </svg>
-      </div>
-      <figcaption>16</figcaption>
-    </figure>
-<figure class="archive-card" data-index="17" data-category="night" data-filename="IMG_3747.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 1867 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 17">
-          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
-        </svg>
-      </div>
-      <figcaption>17</figcaption>
-    </figure>
-<figure class="archive-card" data-index="18" data-category="night" data-filename="IMG_3786.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/236">
-        <svg viewBox="0 2347 320 236" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 18">
-          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
-        </svg>
-      </div>
-      <figcaption>18</figcaption>
-    </figure>
-<figure class="archive-card" data-index="19" data-category="night" data-filename="IMG_3787.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/500">
-        <svg viewBox="0 2583 320 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 19">
-          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
-        </svg>
-      </div>
-      <figcaption>19</figcaption>
-    </figure>
-<figure class="archive-card" data-index="20" data-category="light" data-filename="IMG_3833.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 3083 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 20">
-          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
-        </svg>
-      </div>
-      <figcaption>20</figcaption>
-    </figure>
-<figure class="archive-card" data-index="21" data-category="light" data-filename="IMG_4052.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/427">
-        <svg viewBox="0 3563 320 427" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 21">
-          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
-        </svg>
-      </div>
-      <figcaption>21</figcaption>
-    </figure>
-<figure class="archive-card" data-index="22" data-category="night" data-filename="IMG_4132.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 3990 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 22">
-          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
-        </svg>
-      </div>
-      <figcaption>22</figcaption>
-    </figure>
-<figure class="archive-card" data-index="23" data-category="light" data-filename="IMG_4134.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/481">
-        <svg viewBox="0 4470 320 481" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 23">
-          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
-        </svg>
-      </div>
-      <figcaption>23</figcaption>
-    </figure>
-<figure class="archive-card" data-index="24" data-category="night" data-filename="IMG_4154.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 4951 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 24">
-          <image href="images/archive-sprite-02.webp" width="320" height="5431" />
-        </svg>
-      </div>
-      <figcaption>24</figcaption>
-    </figure>
-<figure class="archive-card" data-index="25" data-category="places" data-filename="IMG_4206.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 0 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 25">
-          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
-        </svg>
-      </div>
-      <figcaption>25</figcaption>
-    </figure>
-<figure class="archive-card" data-index="26" data-category="light" data-filename="IMG_4253.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 480 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 26">
-          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
-        </svg>
-      </div>
-      <figcaption>26</figcaption>
-    </figure>
-<figure class="archive-card" data-index="27" data-category="light" data-filename="IMG_4261.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 960 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 27">
-          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
-        </svg>
-      </div>
-      <figcaption>27</figcaption>
-    </figure>
-<figure class="archive-card" data-index="28" data-category="light" data-filename="IMG_4289.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 1440 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 28">
-          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
-        </svg>
-      </div>
-      <figcaption>28</figcaption>
-    </figure>
-<figure class="archive-card" data-index="29" data-category="light" data-filename="IMG_4446.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 1920 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 29">
-          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
-        </svg>
-      </div>
-      <figcaption>29</figcaption>
-    </figure>
-<figure class="archive-card" data-index="30" data-category="light" data-filename="IMG_4526.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 2400 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 30">
-          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
-        </svg>
-      </div>
-      <figcaption>30</figcaption>
-    </figure>
-<figure class="archive-card" data-index="31" data-category="light" data-filename="IMG_4717.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/427">
-        <svg viewBox="0 2880 320 427" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 31">
-          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
-        </svg>
-      </div>
-      <figcaption>31</figcaption>
-    </figure>
-<figure class="archive-card" data-index="32" data-category="light" data-filename="IMG_4764.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 3307 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 32">
-          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
-        </svg>
-      </div>
-      <figcaption>32</figcaption>
-    </figure>
-<figure class="archive-card" data-index="33" data-category="night" data-filename="IMG_5596.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 3787 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 33">
-          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
-        </svg>
-      </div>
-      <figcaption>33</figcaption>
-    </figure>
-<figure class="archive-card" data-index="34" data-category="lives" data-filename="IMG_5965.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 4267 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 34">
-          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
-        </svg>
-      </div>
-      <figcaption>34</figcaption>
-    </figure>
-<figure class="archive-card" data-index="35" data-category="lives" data-filename="IMG_5983.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 4747 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 35">
-          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
-        </svg>
-      </div>
-      <figcaption>35</figcaption>
-    </figure>
-<figure class="archive-card" data-index="36" data-category="lives" data-filename="IMG_6022.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 5227 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 36">
-          <image href="images/archive-sprite-03.webp" width="320" height="5707" />
-        </svg>
-      </div>
-      <figcaption>36</figcaption>
-    </figure>
-<figure class="archive-card" data-index="37" data-category="lives" data-filename="IMG_6025.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/213">
-        <svg viewBox="0 0 320 213" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 37">
-          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
-        </svg>
-      </div>
-      <figcaption>37</figcaption>
-    </figure>
-<figure class="archive-card" data-index="38" data-category="lives" data-filename="IMG_6048.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 213 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 38">
-          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
-        </svg>
-      </div>
-      <figcaption>38</figcaption>
-    </figure>
-<figure class="archive-card" data-index="39" data-category="lives" data-filename="IMG_6367.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/490">
-        <svg viewBox="0 693 320 490" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 39">
-          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
-        </svg>
-      </div>
-      <figcaption>39</figcaption>
-    </figure>
-<figure class="archive-card" data-index="40" data-category="places" data-filename="IMG_6400.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 1183 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 40">
-          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
-        </svg>
-      </div>
-      <figcaption>40</figcaption>
-    </figure>
-<figure class="archive-card" data-index="41" data-category="places" data-filename="IMG_6415.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 1663 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 41">
-          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
-        </svg>
-      </div>
-      <figcaption>41</figcaption>
-    </figure>
-<figure class="archive-card" data-index="42" data-category="light" data-filename="IMG_6428.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 2143 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 42">
-          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
-        </svg>
-      </div>
-      <figcaption>42</figcaption>
-    </figure>
-<figure class="archive-card" data-index="43" data-category="places" data-filename="IMG_6438.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 2623 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 43">
-          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
-        </svg>
-      </div>
-      <figcaption>43</figcaption>
-    </figure>
-<figure class="archive-card" data-index="44" data-category="places" data-filename="IMG_6468.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 3103 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 44">
-          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
-        </svg>
-      </div>
-      <figcaption>44</figcaption>
-    </figure>
-<figure class="archive-card" data-index="45" data-category="places" data-filename="IMG_6510.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 3583 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 45">
-          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
-        </svg>
-      </div>
-      <figcaption>45</figcaption>
-    </figure>
-<figure class="archive-card" data-index="46" data-category="places" data-filename="IMG_6529.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/488">
-        <svg viewBox="0 4063 320 488" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 46">
-          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
-        </svg>
-      </div>
-      <figcaption>46</figcaption>
-    </figure>
-<figure class="archive-card" data-index="47" data-category="light" data-filename="IMG_7116.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 4551 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 47">
-          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
-        </svg>
-      </div>
-      <figcaption>47</figcaption>
-    </figure>
-<figure class="archive-card" data-index="48" data-category="light" data-filename="IMG_7122.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 5031 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 48">
-          <image href="images/archive-sprite-04.webp" width="320" height="5511" />
-        </svg>
-      </div>
-      <figcaption>48</figcaption>
-    </figure>
-<figure class="archive-card" data-index="49" data-category="night" data-filename="IMG_7202.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/213">
-        <svg viewBox="0 0 320 213" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 49">
-          <image href="images/archive-sprite-05.webp" width="320" height="6984" />
-        </svg>
-      </div>
-      <figcaption>49</figcaption>
-    </figure>
-<figure class="archive-card" data-index="50" data-category="night" data-filename="IMG_7203.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 213 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 50">
-          <image href="images/archive-sprite-05.webp" width="320" height="6984" />
-        </svg>
-      </div>
-      <figcaption>50</figcaption>
-    </figure>
-<figure class="archive-card" data-index="51" data-category="night" data-filename="IMG_7241.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 693 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 51">
-          <image href="images/archive-sprite-05.webp" width="320" height="6984" />
-        </svg>
-      </div>
-      <figcaption>51</figcaption>
-    </figure>
-<figure class="archive-card" data-index="59" data-category="light" data-filename="IMG_7274.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 6024 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 59">
-          <image href="images/archive-sprite-05.webp" width="320" height="6984" />
-        </svg>
-      </div>
-      <figcaption>52</figcaption>
-    </figure>
-<figure class="archive-card" data-index="60" data-category="lives" data-filename="IMG_7301.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 6504 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 60">
-          <image href="images/archive-sprite-05.webp" width="320" height="6984" />
-        </svg>
-      </div>
-      <figcaption>53</figcaption>
-    </figure>
-<figure class="archive-card" data-index="61" data-category="lives" data-filename="IMG_7303.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/213">
-        <svg viewBox="0 0 320 213" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 61">
-          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
-        </svg>
-      </div>
-      <figcaption>54</figcaption>
-    </figure>
-<figure class="archive-card" data-index="62" data-category="places" data-filename="IMG_7526.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 213 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 62">
-          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
-        </svg>
-      </div>
-      <figcaption>55</figcaption>
-    </figure>
-<figure class="archive-card" data-index="63" data-category="places" data-filename="IMG_7732.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/427">
-        <svg viewBox="0 693 320 427" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 63">
-          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
-        </svg>
-      </div>
-      <figcaption>56</figcaption>
-    </figure>
-<figure class="archive-card" data-index="64" data-category="places" data-filename="IMG_7928.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 1120 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 64">
-          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
-        </svg>
-      </div>
-      <figcaption>57</figcaption>
-    </figure>
-<figure class="archive-card" data-index="65" data-category="light" data-filename="IMG_9424.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 1600 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 65">
-          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
-        </svg>
-      </div>
-      <figcaption>58</figcaption>
-    </figure>
-<figure class="archive-card" data-index="66" data-category="light" data-filename="IMG_9426.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 2080 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 66">
-          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
-        </svg>
-      </div>
-      <figcaption>59</figcaption>
-    </figure>
-<figure class="archive-card" data-index="67" data-category="light" data-filename="IMG_9445.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 2560 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 67">
-          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
-        </svg>
-      </div>
-      <figcaption>60</figcaption>
-    </figure>
-<figure class="archive-card" data-index="68" data-category="light" data-filename="IMG_9447.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 3040 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 68">
-          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
-        </svg>
-      </div>
-      <figcaption>61</figcaption>
-    </figure>
-<figure class="archive-card" data-index="69" data-category="light" data-filename="IMG_9459.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 3520 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 69">
-          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
-        </svg>
-      </div>
-      <figcaption>62</figcaption>
-    </figure>
-<figure class="archive-card" data-index="70" data-category="places" data-filename="IMG_9477.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 4000 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 70">
-          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
-        </svg>
-      </div>
-      <figcaption>63</figcaption>
-    </figure>
-<figure class="archive-card" data-index="71" data-category="light" data-filename="IMG_9573.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 4480 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 71">
-          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
-        </svg>
-      </div>
-      <figcaption>64</figcaption>
-    </figure>
-<figure class="archive-card" data-index="72" data-category="night" data-filename="IMG_9584.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 4960 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 72">
-          <image href="images/archive-sprite-06.webp" width="320" height="5440" />
-        </svg>
-      </div>
-      <figcaption>65</figcaption>
-    </figure>
-<figure class="archive-card" data-index="73" data-category="night" data-filename="IMG_9594.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/520">
-        <svg viewBox="0 0 320 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 73">
-          <image href="images/archive-sprite-07.webp" width="320" height="1693" />
-        </svg>
-      </div>
-      <figcaption>66</figcaption>
-    </figure>
-<figure class="archive-card" data-index="74" data-category="night" data-filename="IMG_9913.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/213">
-        <svg viewBox="0 520 320 213" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 74">
-          <image href="images/archive-sprite-07.webp" width="320" height="1693" />
-        </svg>
-      </div>
-      <figcaption>67</figcaption>
-    </figure>
-<figure class="archive-card" data-index="75" data-category="night" data-filename="IMG_9945.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 733 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 75">
-          <image href="images/archive-sprite-07.webp" width="320" height="1693" />
-        </svg>
-      </div>
-      <figcaption>68</figcaption>
-    </figure>
-<figure class="archive-card" data-index="76" data-category="night" data-filename="IMG_9982.jpeg">
-      <div class="archive-photo" style="aspect-ratio:320/480">
-        <svg viewBox="0 1213 320 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="photograph 76">
-          <image href="images/archive-sprite-07.webp" width="320" height="1693" />
-        </svg>
-      </div>
-      <figcaption>69</figcaption>
-    </figure></div>
-
-<div class="project-view" id="projectView" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="projectHeading">
-  <div class="project-bar">
-    <button id="projectClose" class="plain project-close" type="button">Close ×</button>
-    <div id="projectHeading"></div>
-    <div class="project-progress" id="projectProgress">01 / 04</div>
-  </div>
-  <div class="project-hero" id="projectHero"></div>
-  <div class="project-gallery" id="projectGallery"></div>
-  <div class="project-bottom"><button id="projectCloseBottom" class="plain" type="button">← Back to collections</button><button id="projectNext" class="plain" type="button">Next collection →</button></div>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="写真の拡大表示" aria-hidden="true">
+  <div class="frame" id="frame"></div>
+  <button class="close" type="button" aria-label="閉じる"></button>
+  <button class="prev" type="button" aria-label="前の写真"></button>
+  <button class="next" type="button" aria-label="次の写真"></button>
 </div>
-
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Photo viewer">
-  <button class="lightbox-close" id="lightboxClose" type="button">Close ×</button>
-  <button class="lb-nav" id="lbPrev" type="button" aria-label="Previous photograph">‹</button>
-  <div class="lightbox-frame" id="lightboxFrame"></div>
-  <button class="lb-nav" id="lbNext" type="button" aria-label="Next photograph">›</button>
-  <div class="lightbox-count" id="lightboxCount"></div>
-</div>
-
 <script>
 (function(){
-  var hero=document.getElementById('heroVisual');
-  if(hero){
-    hero.addEventListener('pointermove',function(e){
-      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-      var r=hero.getBoundingClientRect();
-      hero.querySelector('.hero-reveal').style.setProperty('--x',((e.clientX-r.left)/r.width*100)+'%');
-      hero.querySelector('.hero-reveal').style.setProperty('--y',((e.clientY-r.top)/r.height*100)+'%');
-    });
-  }
-
-  var menuBtn=document.getElementById('menuBtn');
-  var mobileMenu=document.getElementById('mobileMenu');
-  function setMenu(open){
-    mobileMenu.classList.toggle('open',open);
-    mobileMenu.setAttribute('aria-hidden',String(!open));
-    menuBtn.setAttribute('aria-expanded',String(open));
-    menuBtn.textContent=open?'Close':'Menu';
-    document.body.classList.toggle('no-scroll',open);
-  }
-  menuBtn.addEventListener('click',function(){setMenu(!mobileMenu.classList.contains('open'))});
-  mobileMenu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
-
-  document.querySelectorAll('.collection-card').forEach(function(card){
-    card.addEventListener('pointermove',function(e){
-      var r=card.getBoundingClientRect();
-      card.style.setProperty('--mx',(e.clientX-r.left)+'px');
-      card.style.setProperty('--my',(e.clientY-r.top)+'px');
-    });
-  });
-
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('is-in');io.unobserve(entry.target)}});
-  },{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
-
-  var projects={
-    light:{title:'LIGHT',jp:'光と反射',desc:'水面、窓、ガラス、影。見えているものが少しだけ別の形に変わる瞬間。',count:25,index:'01 / 04'},
-    night:{title:'NIGHT',jp:'夜の色',desc:'暗い場所に残る灯りと、街が昼とは違う表情になる時間。',count:18,index:'02 / 04'},
-    lives:{title:'SMALL LIVES',jp:'ちいさな住人',desc:'ふと目が合った生きものたち。街や旅先で、こちらを見返してきた瞬間。',count:9,index:'03 / 04'},
-    places:{title:'PLACES',jp:'場所のかたち',desc:'建物、道、空、古いもの。歩いている途中で形として気になった景色。',count:17,index:'04 / 04'}
-  };
-
-  var projectView=document.getElementById('projectView');
-  var projectHeading=document.getElementById('projectHeading');
-  var projectHero=document.getElementById('projectHero');
-  var projectGallery=document.getElementById('projectGallery');
-  var projectProgress=document.getElementById('projectProgress');
-  var projectNext=document.getElementById('projectNext');
-  var lastTrigger=null;
-  var activePhotos=[];
-  var activePhotoIndex=0;
-  var currentProjectKey=null;
-  var projectOrder=['light','night','lives','places'];
-  var spriteMap={};
-  var spritePromise=null;
-
-  function ensureSprites(){
-    if(spritePromise)return spritePromise;
-    var sourceImages=Array.prototype.slice.call(document.querySelectorAll('.archive-source image[href^="images/archive-sprite-"]'));
-    var paths=[];
-    sourceImages.forEach(function(n){
-      var p=n.getAttribute('href');
-      n.setAttribute('data-sprite-key',p);
-      if(paths.indexOf(p)<0)paths.push(p);
-    });
-    spritePromise=Promise.all(paths.map(function(p){
-      return fetch(p.replace(/\.webp$/,'.b64')).then(function(r){
-        if(!r.ok)throw new Error('HTTP '+r.status);
-        return r.text();
-      }).then(function(text){
-        spriteMap[p]='data:image/webp;base64,'+text.trim();
-      }).catch(function(err){
-        console.warn('Sprite fallback used for',p,err);
-      });
-    }));
-    return spritePromise;
-  }
-  function applySprites(root){
-    root.querySelectorAll('image[data-sprite-key]').forEach(function(n){
-      var p=n.getAttribute('data-sprite-key');
-      if(spriteMap[p])n.setAttribute('href',spriteMap[p]);
-    });
-  }
-
-  async function openProject(key,trigger){
-    var p=projects[key];if(!p)return;
-    currentProjectKey=key;
-    lastTrigger=trigger||lastTrigger||document.activeElement;
-    projectHeading.textContent=p.title;
-    projectProgress.textContent=p.index;
-    projectHero.innerHTML='<h2>'+p.title+'</h2><div class="project-info"><p class="jp">'+p.jp+'</p><p>'+p.desc+'</p><p>'+String(p.count).padStart(2,'0')+' photographs</p></div>';
-    var nextKey=projectOrder[(projectOrder.indexOf(key)+1)%projectOrder.length];
-    projectNext.textContent='Next — '+projects[nextKey].title+' →';
-
-    projectView.classList.add('open');
-    projectView.setAttribute('aria-hidden','false');
-    document.body.classList.add('no-scroll');
-    projectView.scrollTop=0;
-    projectGallery.classList.add('loading');
-    projectGallery.innerHTML='<div class="gallery-loader">Loading photographs</div>';
-    document.getElementById('projectClose').focus();
-
-    await ensureSprites();
-    if(!projectView.classList.contains('open')||currentProjectKey!==key)return;
-
-    var cards=Array.prototype.slice.call(document.querySelectorAll('.archive-source .archive-card[data-category="'+key+'"]'));
-    projectGallery.innerHTML='';
-    cards.forEach(function(card,i){
-      var clone=card.cloneNode(true);
-      clone.classList.add('project-photo');
-      clone.setAttribute('tabindex','0');
-      clone.setAttribute('role','button');
-      clone.setAttribute('aria-label','Open photograph '+(i+1)+' of '+cards.length);
-      var caption=clone.querySelector('figcaption');
-      if(caption)caption.remove();
-      clone.querySelectorAll('image[href^="images/archive-sprite-"]').forEach(function(n){
-        n.setAttribute('data-sprite-key',n.getAttribute('href'));
-      });
-      projectGallery.appendChild(clone);
-    });
-    applySprites(projectGallery);
-    activePhotos=Array.prototype.slice.call(projectGallery.querySelectorAll('.project-photo'));
-    activePhotos.forEach(function(card,i){
-      card.addEventListener('click',function(){openLightbox(i)});
-      card.addEventListener('keydown',function(e){
-        if(e.key==='Enter'||e.key===' '){e.preventDefault();openLightbox(i)}
-      });
-    });
-    projectGallery.classList.remove('loading');
-  }
-  function closeProject(){
-    closeLightbox();
-    projectView.classList.remove('open');
-    projectView.setAttribute('aria-hidden','true');
-    currentProjectKey=null;
-    document.body.classList.remove('no-scroll');
-    if(lastTrigger&&lastTrigger.focus)lastTrigger.focus();
-  }
-  document.querySelectorAll('[data-project]').forEach(function(btn){
-    btn.addEventListener('click',function(){openProject(btn.getAttribute('data-project'),btn)});
-  });
-  document.getElementById('projectClose').addEventListener('click',closeProject);
-  document.getElementById('projectCloseBottom').addEventListener('click',closeProject);
-  projectNext.addEventListener('click',function(){
-    if(!currentProjectKey)return;
-    var nextKey=projectOrder[(projectOrder.indexOf(currentProjectKey)+1)%projectOrder.length];
-    openProject(nextKey,lastTrigger);
-  });
-
-  var lb=document.getElementById('lightbox');
-  var lbFrame=document.getElementById('lightboxFrame');
-  var lbCount=document.getElementById('lightboxCount');
-  function renderLightbox(){
-    if(!activePhotos.length)return;
-    var source=activePhotos[activePhotoIndex].querySelector('.archive-photo');
-    lbFrame.innerHTML='';
-    if(source)lbFrame.appendChild(source.cloneNode(true));
-    lbCount.textContent=String(activePhotoIndex+1).padStart(2,'0')+' / '+String(activePhotos.length).padStart(2,'0');
-  }
-  function openLightbox(i){
-    activePhotoIndex=i;
-    renderLightbox();
-    lb.classList.add('open');
-    lb.setAttribute('aria-hidden','false');
-    document.getElementById('lightboxClose').focus();
-  }
-  function closeLightbox(){
-    if(!lb.classList.contains('open'))return;
-    lb.classList.remove('open');
-    lb.setAttribute('aria-hidden','true');
-    lbFrame.innerHTML='';
-  }
-  function stepPhoto(dir){
-    if(!activePhotos.length)return;
-    activePhotoIndex=(activePhotoIndex+dir+activePhotos.length)%activePhotos.length;
-    renderLightbox();
-  }
-  document.getElementById('lightboxClose').addEventListener('click',closeLightbox);
-  document.getElementById('lbPrev').addEventListener('click',function(){stepPhoto(-1)});
-  document.getElementById('lbNext').addEventListener('click',function(){stepPhoto(1)});
-  lb.addEventListener('click',function(e){if(e.target===lb)closeLightbox()});
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'){
-      if(lb.classList.contains('open'))closeLightbox();
-      else if(projectView.classList.contains('open'))closeProject();
-      else if(mobileMenu.classList.contains('open'))setMenu(false);
-    }
-    if(lb.classList.contains('open')&&e.key==='ArrowLeft')stepPhoto(-1);
-    if(lb.classList.contains('open')&&e.key==='ArrowRight')stepPhoto(1);
-  });
+ const gallery=document.getElementById('gallery'),viewer=document.getElementById('viewer'),frame=document.getElementById('frame');
+ const photos=Array.from(gallery.querySelectorAll('.photo'));
+ const ratios=photos.map(p=>{const v=p.querySelector('svg').getAttribute('viewBox').split(/\s+/).map(Number);return v[3]/v[2]});
+ let current=-1, columns=0, lastFocus=null, touchStart=null;
+ function layout(){
+   const n=matchMedia('(max-width:650px)').matches?2:matchMedia('(max-width:1050px)').matches?3:4;
+   if(n===columns)return;columns=n;
+   const cols=Array.from({length:n},()=>{const el=document.createElement('div');el.className='column';return el});
+   const heights=Array(n).fill(0);
+   photos.forEach((p,i)=>{const k=heights.indexOf(Math.min(...heights));cols[k].appendChild(p);heights[k]+=ratios[i]+.06});
+   gallery.replaceChildren(...cols);gallery.classList.add('ready');
+ }
+ function show(i){
+   current=(i+photos.length)%photos.length;
+   frame.replaceChildren(photos[current].querySelector('svg').cloneNode(true));
+ }
+ function open(i){lastFocus=photos[i];show(i);viewer.classList.add('open');viewer.setAttribute('aria-hidden','false');document.body.classList.add('locked');viewer.querySelector('.close').focus()}
+ function close(){viewer.classList.remove('open');viewer.setAttribute('aria-hidden','true');document.body.classList.remove('locked');frame.replaceChildren();current=-1;if(lastFocus)lastFocus.focus({preventScroll:true})}
+ photos.forEach((p,i)=>p.addEventListener('click',()=>open(i)));
+ viewer.querySelector('.close').addEventListener('click',close);
+ viewer.querySelector('.prev').addEventListener('click',()=>show(current-1));
+ viewer.querySelector('.next').addEventListener('click',()=>show(current+1));
+ frame.addEventListener('click',close);
+ document.addEventListener('keydown',e=>{if(current<0)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(current-1);else if(e.key==='ArrowRight')show(current+1);else if(e.key==='Tab'){const controls=Array.from(viewer.querySelectorAll('button'));const k=controls.indexOf(document.activeElement);e.preventDefault();controls[(k+(e.shiftKey?-1:1)+controls.length)%controls.length].focus()}});
+ frame.addEventListener('touchstart',e=>{touchStart=e.changedTouches[0].clientX},{passive:true});
+ frame.addEventListener('touchend',e=>{if(touchStart===null)return;const dx=e.changedTouches[0].clientX-touchStart;touchStart=null;if(Math.abs(dx)>45){e.preventDefault();show(current+(dx<0?1:-1))}},{passive:false});
+ layout();addEventListener('resize',layout,{passive:true});
+ // Keep the existing archive sprites and base64 fallback.
+ const sources=Array.from(gallery.querySelectorAll('image'));
+ const paths=[...new Set(sources.map(i=>i.getAttribute('href')))];
+ paths.forEach(path=>{
+   const probe=new Image();
+   probe.onerror=()=>fetch(path.replace(/\.webp$/,'.b64')).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(t=>{
+     const data='data:image/webp;base64,'+t.trim();
+     sources.filter(i=>i.getAttribute('href')===path).forEach(i=>i.setAttribute('href',data));
+     if(current>=0)show(current);
+   }).catch(()=>{});
+   probe.src=path;
+ });
 })();
 </script>
 </body>
